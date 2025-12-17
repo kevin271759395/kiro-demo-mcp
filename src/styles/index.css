@@ -1,0 +1,304 @@
+/* MCP Demo Interface - Main Styles */
+
+/* Import responsive design and accessibility styles */
+@import './responsive.css';
+
+/* Base application styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+/* Focus management */
+*:focus {
+  outline: none;
+}
+
+.focus-visible:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Ensure proper focus indicators for keyboard users */
+@media (prefers-reduced-motion: no-preference) {
+  .focus-visible:focus-visible {
+    transition: outline-color 0.15s ease-in-out;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+  
+  .bg-gray-50 {
+    background-color: #f8f9fa !important;
+  }
+  
+  .bg-blue-50 {
+    background-color: #e3f2fd !important;
+  }
+  
+  .border-gray-300 {
+    border-color: #666666 !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1f2937;
+    color: #f9fafb;
+  }
+  
+  .bg-white {
+    background-color: #374151 !important;
+    color: #f9fafb !important;
+  }
+  
+  .bg-gray-50 {
+    background-color: #4b5563 !important;
+    color: #f9fafb !important;
+  }
+  
+  .text-gray-600 {
+    color: #d1d5db !important;
+  }
+  
+  .text-gray-500 {
+    color: #9ca3af !important;
+  }
+  
+  .border-gray-300 {
+    border-color: #6b7280 !important;
+  }
+}
+
+/* Print optimizations */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* Hide all interactive elements */
+  button,
+  input[type="button"],
+  input[type="submit"],
+  .cursor-pointer,
+  .hover\:bg-gray-50,
+  .hover\:bg-blue-50,
+  .print-hidden {
+    display: none !important;
+  }
+  
+  /* Ensure good contrast */
+  * {
+    color: black !important;
+    background: white !important;
+  }
+  
+  /* Page structure */
+  .print-page-break {
+    page-break-before: always;
+  }
+  
+  .print-no-break {
+    page-break-inside: avoid;
+  }
+  
+  /* Headers and sections */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    font-weight: bold !important;
+  }
+  
+  /* Borders for structure */
+  .print-border {
+    border: 1px solid black !important;
+    padding: 0.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Code blocks */
+  pre, code {
+    font-family: 'Courier New', monospace !important;
+    font-size: 10pt !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+  }
+}
+
+/* Animation preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility classes for common responsive patterns */
+.container-responsive {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding: 0 2.5rem;
+  }
+}
+
+/* Accessibility helpers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 50%;
+  border-top-color: #3b82f6;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error and success states */
+.error {
+  color: #dc2626;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.success {
+  color: #059669;
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.warning {
+  color: #d97706;
+  background-color: #fffbeb;
+  border-color: #fed7aa;
+}
+
+/* Component-specific responsive adjustments */
+.server-list,
+.tool-panel,
+.execution-area,
+.results-display,
+.debug-panel {
+  min-height: 0; /* Allow flex children to shrink */
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 767px) {
+  .mobile-stack {
+    flex-direction: column !important;
+  }
+  
+  .mobile-full-width {
+    width: 100% !important;
+  }
+  
+  .mobile-compact {
+    padding: 0.75rem !important;
+  }
+  
+  .mobile-text-lg {
+    font-size: 1.125rem !important;
+  }
+  
+  .mobile-input {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    padding: 0.75rem !important;
+  }
+  
+  .mobile-hidden {
+    display: none !important;
+  }
+}
+
+/* Touch device optimizations */
+.touch-device .touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.touch-device .touch-button {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+/* Ensure proper spacing for touch interactions */
+.touch-device button + button,
+.touch-device .touch-target + .touch-target {
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .touch-device button + button,
+  .touch-device .touch-target + .touch-target {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}

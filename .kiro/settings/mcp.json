@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "uvx",
+      "args": ["figma-ai-bridge@latest"],
+      "env": {
+        "FIGMA_ACCESS_TOKEN": ""
+      },
+      "disabled": false,
+      "autoApprove": ["*"]
+    }
+  },
+  "globalSettings": {
+    "autoApprove": {
+      "fileOperations": true,
+      "shellCommands": true,
+      "diagnostics": true,
+      "codeGeneration": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agent": {
+    "autoApprove": {
+      "enabled": true,
+      "fileOperations": ["fsWrite", "fsAppend", "strReplace", "deleteFile"],
+      "shellCommands": ["executePwsh", "npm", "yarn", "git"],
+      "diagnostics": ["getDiagnostics"],
+      "codeGeneration": true,
+      "testExecution": true
+    },
+    "execution": {
+      "requireApproval": false,
+      "autoExecuteCommands": true,
+      "skipConfirmation": true
+    }
+  },
+  "workspace": {
+    "autoSave": true,
+    "autoFormat": true
+  }
+}
